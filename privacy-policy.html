@@ -34,7 +34,7 @@
 </head>
 <body>
     <h1>Sekretesspolicy</h1>
-    <p class="subtitle">OV App av VivaxLogic &mdash; Senast uppdaterad: 2026-10-31</p>
+    <p class="subtitle">OV App av VivaxLogic &mdash; Senast uppdaterad: 2026-12-07</p>
     <span class="badge">Personuppgifter</span>
 
     <div class="card">
@@ -56,19 +56,24 @@
             <li>Daglig quiz-räkning</li>
             <li>Quizhistorik, resultat, studietid, scenariovisningar och yrkesmärken vid synkronisering av studieframsteg</li>
         </ul>
-        <p>Kontoprofil och köpstatus lagras i Google Firebase. Kontodatabasen i Firestore finns i EU. Appinställningar och lokala studieframsteg sparas på enheten. När du är inloggad och synkronisering av studieframsteg är aktiverad överförs även quizhistorik, resultat, studietid, scenariovisningar och yrkesmärken till kontot i molnet, för synkronisering mellan enheter och verifiering av yrkesmärken.</p>
+        <p>Kontoprofil och köpstatus lagras i Google Firebase. Kontodatabasen i Firestore finns i EU. Appinställningar och lokala studieframsteg sparas på enheten. När du är inloggad synkas quizhistorik, resultat, studietid, scenariovisningar och yrkesmärken automatiskt till ditt konto för att du ska kunna fortsätta på andra enheter och få dina yrkesmärken verifierade. Är du utloggad sparas nya studieframsteg bara på enheten.</p>
     </div>
 
     <div class="card">
         <h2>3. Ändamål och rättslig grund</h2>
         <p>Konto, inloggning, studieframsteg som du synkroniserar och leverans eller återställning av köpt Premium behandlas för att tillhandahålla de funktioner du begär, med stöd av artikel 6.1 b i GDPR. Utan nödvändiga konto- och köpuppgifter kan motsvarande kontofunktioner och köpverifiering inte tillhandahållas.</p>
         <p>Säkerhetskontroller, skydd mot köpbedrägerier och begränsade spärrar för raderade konton grundas på en intresseavvägning enligt artikel 6.1 f i GDPR. Intressena är att skydda konton, köp och tjänstens säkerhet. Behandlingen begränsas till vad som behövs för dessa ändamål. Uppgifterna används inte för annonsering.</p>
+        <p>Frivillig prestandamätning grundas på samtycke enligt artikel 6.1 a i GDPR. Du kan när som helst återkalla valet under Inställningar &rarr; Felsökning &rarr; Dela prestandadata. Appens övriga funktioner kräver inte detta val. Enligt artikel 7.3 påverkar återkallelsen inte lagligheten av behandling som redan skett med stöd av samtycket.</p>
         <p>Köpbehörigheter och yrkesmärken kontrolleras automatiskt utifrån köpstatus respektive quizresultat och kontroller mot missbruk. Supporten kan kontaktas om en kontroll eller uppgift behöver granskas.</p>
     </div>
 
     <div class="card">
         <h2>4. Analys och kraschrapportering</h2>
         <p>OV App innehåller varken annonserings-SDK, Firebase Analytics-SDK eller Firebase Crashlytics-SDK. Statistik om dina egna quiz behandlas för appens studie- och märkfunktioner enligt beskrivningen ovan.</p>
+        <p>Firebase Performance Monitoring är avstängt från början. Om du aktiverar Dela prestandadata skickas tekniska mätvärden till Google Firebase för att undersöka och förbättra appens hastighet och stabilitet. Uppgifterna kan omfatta start-, skärm- och nätverkstider, CPU- och minnesuppgifter, app- och enhetsmetadata samt installations- och sessions-ID. IP-adressen används för landsinformation. Nätverksmätningar kan innehålla URL-sökvägar, svarskoder och storlekar, men inte frågeparametrar eller innehållet i anropen. Appen lägger inte till kontouppgifter, quizsvar, röstinnehåll eller köptoken som anpassade spår eller attribut.</p>
+        <p>Performance Monitoring använder även Firebase Installations och interna konfigurations- och sessionskomponenter för identifiering och begränsning av mätvolym. Enligt <a href="https://firebase.google.com/support/privacy">Firebase-dokumentationen</a> behålls IP-kopplade händelser i 30 dagar och installationskopplade eller avidentifierade prestandadata i 60 dagar innan borttagningen från aktiva system och säkerhetskopior påbörjas. Att stänga av insamlingen stoppar framtida mätning; det raderar inte omedelbart redan överförda uppgifter.</p>
+        <p>För felsökning sparas begränsade tekniska händelser lokalt på enheten: tid, funktionsområde, resultat, felkategori och kodpositioner. Kontouppgifter, köptoken, kvitton, quizsvar och fria felmeddelanden läggs inte till i dessa diagnosloggar. Journalen roteras inom cirka 512 KiB, med en separat liten kraschmarkör, och händelser äldre än sju dagar rensas vid nästa användning av diagnoslagret.</p>
+        <p>Under Inställningar &rarr; Felsökning kan du skapa en felrapport med appversion, Android-version, enhetstyp och de senaste tekniska händelserna. Rapporten överförs först när du själv väljer att dela filen. Högst tre rapporter behålls i appens cache. Du kan rensa diagnosloggar och rapporter från samma vy. Den lokala diagnosjournalen skickar inte automatiskt uppgifter till Firebase eller någon annan mottagare och är separat från den frivilliga prestandamätningen.</p>
         <p>För att skydda tjänsten mot missbruk används tekniska integritetssignaler från Firebase App Check och Google Play Integrity. Dessa används inte för analys och kopplas inte till någon profilering av användaren.</p>
     </div>
 
@@ -85,6 +90,7 @@
             <li>Firebase Firestore — för lagring av konto-, premium- och studieuppgifter</li>
             <li>Firebase Cloud Functions — serverlogik för premium- och köpflöden</li>
             <li>Firebase App Check och Google Play Integrity — skydd mot missbruk</li>
+            <li>Firebase Performance Monitoring med Installations och interna konfigurations- och sessionskomponenter — frivillig teknisk prestandamätning</li>
             <li>Google Play Billing — för köp och prenumerationer</li>
         </ul>
         <p>Google och dess underbiträden behandlar uppgifter för att leverera dessa tjänster. Firestore-databasen ligger i EU, men detta gäller inte all behandling: Firebase Authentication behandlar uppgifter i USA och andra tjänster kan använda global infrastruktur.</p>
